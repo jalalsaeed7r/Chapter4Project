@@ -1,20 +1,36 @@
-// Chapter4Project.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
+using namespace std;
 
-int main()
-{
-    std::cout << "Hello World!\n";
+bool isLeapYear(int year) {
+    return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
 }
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
+int main() {
+    int month, year;
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
+    cout << "Enter month (1–12): ";
+    cin >> month;
+
+    if (month < 1 || month > 12) {
+        cout << "Invalid month. Please enter a value between 1 and 12.\n";
+        return 1;
+    }
+
+    cout << "Enter year: ";
+    cin >> year;
+
+    int days;
+    switch (month) {
+    case 2:
+        days = isLeapYear(year) ? 29 : 28;
+        break;
+    case 4: case 6: case 9: case 11:
+        days = 30;
+        break;
+    default:
+        days = 31;
+    }
+
+    cout << "Month " << month << " in year " << year << " has " << days << " days.\n";
+    return 0;
+}
