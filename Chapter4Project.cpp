@@ -3,28 +3,53 @@
 using namespace std;
 
 int main() {
-    double weight, distance, cost;
+    int choice;
+    double area = 0.0;
 
-    cout << "Enter package weight (kg, max 20): ";
-    cin >> weight;
-    cout << "Enter shipping distance (miles, 10–3000): ";
-    cin >> distance;
+    cout << "Geometry Calculator\n";
+    cout << "1. Area of Circle\n";
+    cout << "2. Area of Rectangle\n";
+    cout << "3. Area of Triangle\n";
+    cout << "Enter your choice (1–3): ";
+    cin >> choice;
 
-    if (weight <= 0 || weight > 20 || distance < 10 || distance > 3000) {
-        cout << "Invalid input. Weight must be ≤ 20 kg and distance between 10–3000 miles.\n";
+    if (choice == 1) {
+        double radius;
+        cout << "Enter radius: ";
+        cin >> radius;
+        if (radius < 0) {
+            cout << "Invalid radius. Must be non-negative.\n";
+            return 1;
+        }
+        area = 3.14159 * radius * radius;
+        cout << "Area of Circle: " << area << endl;
+    }
+    else if (choice == 2) {
+        double length, width;
+        cout << "Enter length and width: ";
+        cin >> length >> width;
+        if (length < 0 || width < 0) {
+            cout << "Invalid dimensions. Must be non-negative.\n";
+            return 1;
+        }
+        area = length * width;
+        cout << "Area of Rectangle: " << area << endl;
+    }
+    else if (choice == 3) {
+        double base, height;
+        cout << "Enter base and height: ";
+        cin >> base >> height;
+        if (base < 0 || height < 0) {
+            cout << "Invalid dimensions. Must be non-negative.\n";
+            return 1;
+        }
+        area = 0.5 * base * height;
+        cout << "Area of Triangle: " << area << endl;
+    }
+    else {
+        cout << "Invalid menu selection.\n";
         return 1;
     }
 
-    int segments = ceil(distance / 500);
-    if (weight <= 2)
-        cost = segments * 1.10;
-    else if (weight <= 6)
-        cost = segments * 2.20;
-    else if (weight <= 10)
-        cost = segments * 3.70;
-    else
-        cost = segments * 4.80;
-
-    cout << "Shipping cost: $" << cost << endl;
     return 0;
 }
