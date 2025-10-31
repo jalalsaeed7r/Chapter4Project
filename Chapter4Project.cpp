@@ -1,36 +1,30 @@
-#include <iostream>
+﻿#include <iostream>
+#include <cmath>
 using namespace std;
 
-bool isLeapYear(int year) {
-    return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
-}
-
 int main() {
-    int month, year;
+    double weight, distance, cost;
 
-    cout << "Enter month (1�12): ";
-    cin >> month;
+    cout << "Enter package weight (kg, max 20): ";
+    cin >> weight;
+    cout << "Enter shipping distance (miles, 10–3000): ";
+    cin >> distance;
 
-    if (month < 1 || month > 12) {
-        cout << "Invalid month. Please enter a value between 1 and 12.\n";
+    if (weight <= 0 || weight > 20 || distance < 10 || distance > 3000) {
+        cout << "Invalid input. Weight must be ≤ 20 kg and distance between 10–3000 miles.\n";
         return 1;
     }
 
-    cout << "Enter year: ";
-    cin >> year;
+    int segments = ceil(distance / 500);
+    if (weight <= 2)
+        cost = segments * 1.10;
+    else if (weight <= 6)
+        cost = segments * 2.20;
+    else if (weight <= 10)
+        cost = segments * 3.70;
+    else
+        cost = segments * 4.80;
 
-    int days;
-    switch (month) {
-    case 2:
-        days = isLeapYear(year) ? 29 : 28;
-        break;
-    case 4: case 6: case 9: case 11:
-        days = 30;
-        break;
-    default:
-        days = 31;
-    }
-
-    cout << "Month " << month << " in year " << year << " has " << days << " days.\n";
+    cout << "Shipping cost: $" << cost << endl;
     return 0;
 }
